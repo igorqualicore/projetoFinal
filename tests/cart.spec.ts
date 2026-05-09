@@ -26,7 +26,7 @@ test.describe('Carrinho de Compras', () => {
     await cartPage.navigateTo('/cart');
     const countBefore = await cartPage.getCartItemCount();
     await cartPage.removeItem();
-    await page.waitForLoadState('networkidle');
+    await page.waitForLoadState('domcontentloaded');
     const itemCount = await cartPage.getCartItemCount();
     expect(itemCount).toBeLessThan(countBefore);
   });
