@@ -2,7 +2,7 @@
 ## Um Estudo de Caso no Site QAZANDO Shop (automationpratice.com.br)
 
 **Autor:** Igor Santos Carvalho  
-**Orientador:** Prof. Kleinner Silva Farias De Oliveira  
+**Orientador:** Prof. Dr. Roberto Zanoni  
 **Instituição:** Universidade do Vale do Rio dos Sinos (UNISINOS)  
 **Curso:** Análise e Desenvolvimento de Sistemas  
 **Ano:** 2026
@@ -117,6 +117,11 @@ npx playwright test login.spec.ts
 npx playwright test cart.spec.ts
 ```
 
+### Coleta de dados do estudo (5 cenários × 3 execuções, sem retries)
+```bash
+npx playwright test --project=chromium --grep "Cadastro com sucesso|Login com sucesso|Busca por produto existente|Adicionar produto ao carrinho|Fluxo completo de compra" --repeat-each=3 --retries=0 --workers=1
+```
+
 ### Visualizar relatório HTML
 ```bash
 npm run report
@@ -135,7 +140,7 @@ npm run report
 ### Cadastro (`register.spec.ts`)
 | Cenário | Descrição | Resultado |
 |---|---|---|
-| Cadastro com sucesso | Novo usuário criado com email único | ✅ Passa |
+| Cadastro com sucesso | Novo usuário criado com email único; valida a mensagem "Cadastro realizado!" e o redirecionamento para `/my-account` | ✅ Passa |
 
 ### Busca de Produto (`search.spec.ts`)
 | Cenário | Descrição | Resultado |
@@ -236,7 +241,7 @@ on:
     branches: [main]
 jobs:
   test:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
