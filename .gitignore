@@ -32,3 +32,6 @@ test-results/
 
 # Captured HTML pages (not part of source)
 site-*.html
+
+# macOS
+.DS_Store
