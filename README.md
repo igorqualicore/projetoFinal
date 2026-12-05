@@ -231,28 +231,34 @@ export default defineConfig({
 
 ## Integração Contínua — GitHub Actions
 
-O pipeline executa os testes automaticamente a cada `push` ou `pull request`:
+O pipeline executa os testes automaticamente a cada `push` ou `pull request`, em paralelo nos três navegadores (Chromium, Firefox e WebKit), e publica um relatório HTML para cada um como artefato da execução (aba **Actions** → execução → **Artifacts**):
 
 ```yaml
-# .github/workflows/playwright.yml
+# .github/workflows/playwright.yml (resumido)
 name: Testes Playwright - QAZANDO Shop
 on:
   push:
     branches: [main]
+  pull_request:
+    branches: [main]
 jobs:
   test:
     runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: '20' }
       - run: npm ci
-      - run: npx playwright install --with-deps
-      - run: npx playwright test --project=chromium
+      - run: npx playwright install --with-deps ${{ matrix.browser }}
+      - run: npx playwright test --project=${{ matrix.browser }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: playwright-report
+          name: playwright-report-${{ matrix.browser }}
           path: playwright-report/
 ```
 
